@@ -1,13 +1,13 @@
 :root {
-  --cim-gece: #0b2b21;
-  --cim: #134536;
-  --projektor: #eff5e8;
-  --projektor-soluk: #b9cdbd;
+  --zemin-koyu: #5a0c17;
+  --zemin: #8f1826;
+  --projektor: #fdf1ec;
+  --projektor-soluk: #f0c8c1;
   --lamba: #f2b84b;
   --ekran: #c9b6f2;
-  --gunduz: #e4ebe0;
-  --murekkep: #10291f;
-  --murekkep-soluk: #41584b;
+  --gunduz: #fae9e5;
+  --murekkep: #35090f;
+  --murekkep-soluk: #70404a;
   --display: var(--font-mona), system-ui, sans-serif;
   --text: var(--font-figtree), system-ui, sans-serif;
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
@@ -15,7 +15,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--cim-gece); -webkit-text-size-adjust: 100%; }
+html { background: var(--zemin-koyu); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font: 400 1.125rem/1.6 var(--text);
@@ -46,12 +46,12 @@ p { text-wrap: pretty; }
 
 /* Ana sayfa */
 .home { position: relative; pointer-events: none; }
-.stage { position: fixed; inset: 0; height: 100lvh; pointer-events: auto; background: radial-gradient(ellipse 62% 66% at 68% 48%, #2c7159 0%, var(--cim) 46%, var(--cim-gece) 100%); }
+.stage { position: fixed; inset: 0; height: 100lvh; pointer-events: auto; background: radial-gradient(ellipse 62% 66% at 68% 48%, #c42f40 0%, var(--zemin) 46%, var(--zemin-koyu) 100%); }
 .stage img, .stage .canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stage img { object-fit: cover; object-position: 100% 50%; transition: opacity 0.7s ease-out; }
 .stage .canvas { opacity: 0; transition: opacity 1.1s ease-out; }
 .stage .canvas canvas { touch-action: pan-y !important; }
-.stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.6s ease-out; background: linear-gradient(90deg, var(--cim-gece) 0, rgb(11 43 33 / 0.96) 34%, rgb(11 43 33 / 0.72) 44%, rgb(11 43 33 / 0) 62%), linear-gradient(rgb(11 43 33 / 0.75), rgb(11 43 33 / 0) 8rem); }
+.stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.6s ease-out; background: linear-gradient(90deg, var(--zemin-koyu) 0, rgb(90 12 23 / 0.96) 34%, rgb(90 12 23 / 0.72) 44%, rgb(90 12 23 / 0) 62%), linear-gradient(rgb(90 12 23 / 0.75), rgb(90 12 23 / 0) 8rem); }
 .stage.is-reading::after { opacity: 1; }
 .stage.is-ready .canvas { opacity: 1; }
 .hotspot { white-space: nowrap; padding: 0.5rem 0.9rem; border-radius: 999px; background: var(--lamba); color: var(--murekkep); font: 600 1rem/1.2 var(--text); pointer-events: none; }
@@ -70,9 +70,9 @@ p { text-wrap: pretty; }
 .button { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 1.5rem; border: 0; border-radius: 999px; font: 620 1.0625rem/1 var(--text); text-decoration: none; cursor: pointer; background: var(--lamba); color: var(--murekkep); transition: background-color 0.2s, transform 0.2s; }
 .button:hover { background: #ffd078; }
 .button:active { transform: scale(0.97); }
-.button:disabled { background: rgb(239 245 232 / 0.16); color: var(--projektor-soluk); cursor: default; transform: none; }
-.button.quiet { background: rgb(239 245 232 / 0.14); color: var(--projektor); backdrop-filter: blur(10px); }
-.button.quiet:hover { background: rgb(239 245 232 / 0.25); }
+.button:disabled { background: rgb(253 241 236 / 0.16); color: var(--projektor-soluk); cursor: default; transform: none; }
+.button.quiet { background: rgb(253 241 236 / 0.14); color: var(--projektor); backdrop-filter: blur(10px); }
+.button.quiet:hover { background: rgb(253 241 236 / 0.25); }
 .text-link { display: inline-block; font-weight: 600; color: var(--lamba); }
 .text-link:hover { color: #ffd78d; }
 
@@ -99,12 +99,12 @@ p { text-wrap: pretty; }
 /* Okuma sayfaları: atölyede akşam, sayfalarda gündüz */
 .day { color-scheme: light; min-height: 100svh; display: flex; flex-direction: column; background: var(--gunduz); color: var(--murekkep); }
 .day main { flex: 1; width: 100%; padding: clamp(3rem, 8vw, 7rem) var(--gutter) clamp(5rem, 10vw, 9rem); }
-.day h1 { font-size: clamp(2.5rem, 6vw, 5.25rem); max-width: 17ch; overflow-wrap: break-word; }
+.day h1 { color: #b01828; font-size: clamp(2.5rem, 6vw, 5.25rem); max-width: 17ch; overflow-wrap: break-word; }
 .day h2 { font-size: clamp(1.625rem, 2.6vw, 2.25rem); }
 .day .intro { margin-top: 1.5rem; max-width: 38rem; font-size: 1.3125rem; line-height: 1.5; color: var(--murekkep-soluk); }
-.day :focus-visible { outline-color: #7a4bd0; }
+.day :focus-visible { outline-color: #b01828; }
 
-.bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding: 2.5rem var(--gutter); background: var(--cim); color: var(--projektor); }
+.bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding: 2.5rem var(--gutter); background: var(--zemin); color: var(--projektor); }
 .bottom div { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 
 .group { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.5rem 3rem; margin-top: clamp(4rem, 8vw, 7rem); }
@@ -116,7 +116,7 @@ p { text-wrap: pretty; }
 .project p { margin-top: 0.4rem; max-width: 36rem; color: var(--murekkep-soluk); }
 
 .detail { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 3rem clamp(2rem, 6vw, 6rem); margin-top: clamp(3rem, 6vw, 5rem); }
-.ask { font: 560 clamp(1.5rem, 2.6vw, 2.125rem)/1.25 var(--display); font-stretch: 105%; letter-spacing: -0.02em; color: #5a35a8; text-wrap: balance; }
+.ask { font: 560 clamp(1.5rem, 2.6vw, 2.125rem)/1.25 var(--display); font-stretch: 105%; letter-spacing: -0.02em; color: #b01828; text-wrap: balance; }
 .prose { max-width: 41rem; }
 .prose > * + * { margin-top: 1.25rem; }
 .prose h2 { margin-top: 3rem; }
@@ -126,7 +126,7 @@ p { text-wrap: pretty; }
 .prose ol { padding-left: 1.5rem; }
 .prose li { padding-left: 0.3rem; }
 .prose li + li { margin-top: 0.4rem; }
-.prose li::marker { color: #5a35a8; font-weight: 600; }
+.prose li::marker { color: #b01828; font-weight: 600; }
 .facts h2 { font-size: 1.125rem; letter-spacing: -0.01em; line-height: 1.3; }
 .facts * + h2 { margin-top: 2rem; }
 .facts p, .facts ul { margin-top: 0.4rem; color: var(--murekkep-soluk); }
@@ -165,14 +165,14 @@ article > .prose { margin-top: 3rem; font-size: 1.1875rem; line-height: 1.7; }
 @media (max-width: 899px) {
   body { font-size: 1.0625rem; }
   .top { padding-block: 1rem; }
-  .over .top { background: linear-gradient(rgb(11 43 33 / 0.95), rgb(11 43 33 / 0.6) 65%, rgb(11 43 33 / 0)); }
-  .stage { background: radial-gradient(ellipse 110% 42% at 50% 32%, #2c7159 0%, var(--cim) 52%, var(--cim-gece) 100%); }
+  .over .top { background: linear-gradient(rgb(90 12 23 / 0.95), rgb(90 12 23 / 0.6) 65%, rgb(90 12 23 / 0)); }
+  .stage { background: radial-gradient(ellipse 110% 42% at 50% 32%, #c42f40 0%, var(--zemin) 52%, var(--zemin-koyu) 100%); }
   .stage img { object-position: 50% 0; }
   .stage::after { display: none; }
   .chapter, .chapter.hero, .chapter:last-of-type { min-height: 0; padding: 0; }
   .chapter { padding-top: 46svh; }
   .chapter.hero { min-height: 100svh; padding-top: 0; align-items: flex-end; }
-  .chapter-body, .hero .chapter-body { width: 100%; padding: 5rem var(--gutter) 3rem; background: linear-gradient(rgb(11 43 33 / 0), rgb(11 43 33 / 0.93) 5rem, var(--cim-gece)); }
+  .chapter-body, .hero .chapter-body { width: 100%; padding: 5rem var(--gutter) 3rem; background: linear-gradient(rgb(90 12 23 / 0), rgb(90 12 23 / 0.93) 5rem, var(--zemin-koyu)); }
   .chapter h1 { font-size: clamp(1.9rem, 8.6vw, 3rem); font-stretch: 100%; }
   .chapter-body > * + * { margin-top: 1.1rem; }
   .lead { font-size: 1.0625rem; }
@@ -201,7 +201,7 @@ article > .prose { margin-top: 3rem; font-size: 1.1875rem; line-height: 1.7; }
 
 /* Kaydırılan metin sabit menünün altından geçerken okunaklı kalsın */
 @media (min-width: 900px) {
-  .over .top { background: linear-gradient(rgb(11 43 33 / 0.96) 45%, rgb(11 43 33 / 0)); padding-bottom: 2.5rem; }
+  .over .top { background: linear-gradient(rgb(90 12 23 / 0.96) 45%, rgb(90 12 23 / 0)); padding-bottom: 2.5rem; }
 }
 @media (min-width: 900px) and (max-height: 820px) {
   .chapter-body { padding: 5rem 0 1rem; }

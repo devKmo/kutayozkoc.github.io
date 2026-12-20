@@ -8,7 +8,7 @@ import { codeTexture, createGame, diplomaTexture, floorTexture, notebookTexture,
 
 /** Duvarın alt yarısını saran dikey lambri. */
 function Paneling() {
-  const tone = "#426f5c";
+  const tone = "#2a5f9e";
   return (
     <group>
       <Box size={[10, 1.5, 0.04]} color={tone} rough={0.7} position={[0, 0.75, -3.975]} />
@@ -19,8 +19,8 @@ function Paneling() {
       {Array.from({ length: 26 }, (_, i) => (
         <Box key={i} size={[0.05, 1.42, 0.17]} color={tone} rough={0.6} position={[-4.945, 0.75, -3.75 + i * 0.3]} />
       ))}
-      <Box size={[10, 0.07, 0.13]} color="#4f7f6b" rough={0.5} position={[0, 1.52, -3.92]} />
-      <Box size={[0.13, 0.07, 8]} color="#4f7f6b" rough={0.5} position={[-4.92, 1.52, 0]} />
+      <Box size={[10, 0.07, 0.13]} color="#3d7cc0" rough={0.5} position={[0, 1.52, -3.92]} />
+      <Box size={[0.13, 0.07, 8]} color="#3d7cc0" rough={0.5} position={[-4.92, 1.52, 0]} />
     </group>
   );
 }
@@ -36,8 +36,8 @@ export function Room() {
         <planeGeometry args={[10, 8]} />
         <meshStandardMaterial map={floor} roughness={0.62} />
       </mesh>
-      <Box size={[10.3, 4.7, 0.25]} color="#4f8069" rough={0.95} position={[-0.1, 2.33, -4.12]} />
-      <Box size={[0.25, 4.7, 8.2]} color="#467561" rough={0.95} position={[-5.12, 2.33, -0.05]} />
+      <Box size={[10.3, 4.7, 0.25]} color="#3474b8" rough={0.95} position={[-0.1, 2.33, -4.12]} />
+      <Box size={[0.25, 4.7, 8.2]} color="#2d68a8" rough={0.95} position={[-5.12, 2.33, -0.05]} />
       <Paneling />
       <group position={[-4.97, 2.75, -1.75]} rotation-y={Math.PI / 2}>
         <Box size={[2.1, 1.9, 0.1]} color="#ece7d6" />

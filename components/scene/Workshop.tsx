@@ -54,12 +54,12 @@ function CameraRig({ progress }: { progress: RefObject<number> }) {
 
 const backdrop = () =>
   canvasTexture(1024, 640, (c) => {
-    c.fillStyle = "#0b2b21";
+    c.fillStyle = "#5a0c17";
     c.fillRect(0, 0, 1024, 640);
     const g = c.createRadialGradient(700, 300, 0, 700, 300, 620);
-    g.addColorStop(0, "#2c6b55");
-    g.addColorStop(0.5, "#134536");
-    g.addColorStop(1, "#0b2b21");
+    g.addColorStop(0, "#b82b3b");
+    g.addColorStop(0.5, "#8f1826");
+    g.addColorStop(1, "#5a0c17");
     c.fillStyle = g;
     c.fillRect(0, 0, 1024, 640);
   }).texture;
@@ -188,7 +188,7 @@ export default function Workshop({ progress, players, split, exploring, onVisit,
       <Environment resolution={128} frames={1} environmentIntensity={0.5}>
         <Lightformer form="rect" intensity={2.5} color="#ffe2b8" position={[6, 6, 5]} scale={[6, 6, 1]} target={[0, 0, 0]} />
         <Lightformer form="rect" intensity={1.6} color="#b7a3ff" position={[-7, 4, 4]} scale={[4, 8, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={1} color="#dfffe9" position={[0, 8, -4]} scale={[8, 4, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={1} color="#e4efff" position={[0, 8, -4]} scale={[8, 4, 1]} target={[0, 0, 0]} />
       </Environment>
 
       <Room />
@@ -210,10 +210,10 @@ export default function Workshop({ progress, players, split, exploring, onVisit,
         <MusicCorner />
         <DiceTable />
       </Hotspot>
-      <ContactShadows position={[0, -0.54, 0]} scale={24} blur={2.6} opacity={0.55} far={3} color="#03120d" frames={1} />
+      <ContactShadows position={[0, -0.54, 0]} scale={24} blur={2.6} opacity={0.55} far={3} color="#1c0307" frames={1} />
       {effects && (
         <EffectComposer multisampling={0}>
-          <N8AO halfRes aoRadius={0.7} distanceFalloff={0.6} intensity={2.6} color="#06140f" />
+          <N8AO halfRes aoRadius={0.7} distanceFalloff={0.6} intensity={2.6} color="#140a10" />
           <Bloom mipmapBlur intensity={0.55} luminanceThreshold={1.25} luminanceSmoothing={0.25} radius={0.7} />
           <ToneMapping mode={ToneMappingMode.NEUTRAL} />
           <HueSaturation saturation={-0.14} />
