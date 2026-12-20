@@ -2,6 +2,11 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "kutayozkoc-github-io",
   "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "kutayozkoc.com", "custom_domain": true },
+    { "pattern": "www.kutayozkoc.com", "custom_domain": true }
+  ],
   // Site düz dosyalardan oluşur: `npm run build` çıktısı olduğu gibi yayınlanır.
   "assets": {
     "directory": "./out",
