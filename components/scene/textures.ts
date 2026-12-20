@@ -364,3 +364,42 @@ export function createGame() {
   draw(1, 0);
   return { texture, draw };
 }
+
+/** Siyah beyaz çubuklu forma. */
+export const jerseyTexture = () =>
+  canvasTexture(512, 64, (c) => {
+    c.fillStyle = "#f1efe6";
+    c.fillRect(0, 0, 512, 64);
+    c.fillStyle = "#1b1c21";
+    for (let i = 0; i < 8; i++) c.fillRect(i * 64, 0, 32, 64);
+  }).texture;
+
+export const chairBadgeTexture = () =>
+  canvasTexture(512, 256, (c) => {
+    c.fillStyle = "#fdf1ec";
+    c.font = "italic 900 170px Arial, sans-serif";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillText("KMO", 250, 136);
+  }).texture;
+
+export const numberTexture = (n: number, color: string) =>
+  canvasTexture(96, 96, (c) => {
+    c.fillStyle = color;
+    c.font = "900 76px Arial, sans-serif";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillText(String(n), 48, 52);
+  }).texture;
+
+/** Gözleri kare kalsın diye ağ, panelin ölçüsüne göre çizilir. */
+export const netTexture = (w: number, h: number) => {
+  const cols = Math.round(w / 0.03);
+  const rows = Math.round(h / 0.03);
+  return canvasTexture(cols * 20, rows * 20, (c) => {
+    c.strokeStyle = "#ffffff";
+    c.lineWidth = 3;
+    for (let x = 0; x <= cols; x++) c.strokeRect(x * 20, -5, 0, rows * 20 + 10);
+    for (let y = 0; y <= rows; y++) c.strokeRect(-5, y * 20, cols * 20 + 10, 0);
+  }).texture;
+};

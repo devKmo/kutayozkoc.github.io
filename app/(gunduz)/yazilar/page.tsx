@@ -14,7 +14,7 @@ export default function Posts() {
     <main id="icerik">
       <h1>Atölye defteri</h1>
       <p className="intro">Öğrendiklerim, yaptığım hatalar ve oyunların perde arkası.</p>
-      <Image className="shot banner" src="/atolye/defter.webp" width={1600} height={1200} sizes="92vw" preload alt="Lamba ışığında açık duran defter" />
+      <Image className="shot banner" src="/atolye/defter.webp" width={1600} height={1200} sizes="92vw" preload alt="Lamba ışığındaki masada açık bir defter ve bilgisayar başında Kutay" />
       <ul className="posts">
         {getPosts().map((p) => (
           <li key={p.slug}>

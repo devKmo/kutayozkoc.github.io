@@ -8,9 +8,10 @@ import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } 
 import * as THREE from "three";
 import type { Player, Split } from "@/lib/teams";
 import { order, shots, type ChapterId, type Shot } from "./chapters";
+import { Gamer } from "./Gamer";
 import { DiceTable, MusicCorner, PitchTable } from "./Leisure";
 import { MakerCorner, RobotCar } from "./Maker";
-import { Chair, Desk, Diploma, Room, Shelf } from "./Office";
+import { Desk, Diploma, Room, Shelf } from "./Office";
 import { Plant } from "./primitives";
 import { canvasTexture } from "./textures";
 
@@ -193,7 +194,7 @@ export default function Workshop({ progress, players, split, exploring, onVisit,
 
       <Room />
       <Shelf />
-      <Chair />
+      <Gamer />
       <Diploma />
       <Plant position={[-4.3, 0, -0.35]} scale={1.5} />
       <Hotspot {...spot} to="kariyer" label="Kariyer ve yazılım" at={[-1.6, 3.2, -2.8]}>

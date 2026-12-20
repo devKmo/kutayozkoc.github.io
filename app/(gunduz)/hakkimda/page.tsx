@@ -26,7 +26,7 @@ export default function About() {
         Bir gün bankacılık sistemlerinde verinin nasıl işlendiğini düşünürken, başka bir gün kendi fantastik evrenimi
         tasarlıyorum. Birbirinden uzak görünen bu parçaların ortak noktası merak etmek, öğrenmek ve üretmek.
       </p>
-      <Image className="shot banner" src="/atolye/oda.webp" width={2400} height={1030} sizes="92vw" preload alt="Kutay'ın minyatür atölyesi: masa, gitarlar, halı saha ve 3D yazıcı" />
+      <Image className="shot banner" src="/atolye/oda.webp" width={2400} height={1030} sizes="92vw" preload alt="Kutay'ın minyatür atölyesi: masa başında oyun oynayan Kutay, gitarlar, halı saha ve 3D yazıcı" />
       <div className="about">
         <nav className="toc" aria-label="Bu sayfada">
           {toc.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
@@ -71,7 +71,7 @@ export default function About() {
 
           <section id="futbol" className="prose">
             <h2>Futbol</h2>
-            <Image className="shot" src="/atolye/saha.webp" width={1600} height={1200} sizes="(max-width: 899px) 100vw, 42rem" alt="Masa üstünde yediye yedi halı saha" />
+            <Image className="shot" src="/atolye/saha.webp" width={1600} height={1200} sizes="(max-width: 899px) 100vw, 42rem" alt="Masa üstünde yediye yedi halı saha maçı" />
             <p>
               Sıkı bir Beşiktaş taraftarıyım. Futbolu skordan çok taktik, takım kimyası ve kulüp kültürü üzerinden izlerim.
               Ankara&apos;da maça gitmeyi severim, bazen kendi tribün bestelerimi de yazarım.

@@ -4,6 +4,7 @@ import { useFrame, type ThreeElements } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Player, Split } from "@/lib/teams";
+import { FootballMatch } from "./Footballers";
 import { Box, Cyl, DARK, Soft, WOOD } from "./primitives";
 import { mapTexture, pitchTexture } from "./textures";
 
@@ -152,42 +153,6 @@ export function DiceTable() {
   );
 }
 
-// Sahadaki dizilim: kaleci, iki defans, iki orta saha, iki forvet.
-const SLOTS: [number, number][] = [
-  [-1.72, 0], [-1.18, -0.5], [-1.18, 0.5], [-0.68, -0.78], [-0.68, 0.78], [-0.28, -0.3], [-0.28, 0.3],
-];
-
-function PlayerPiece({ index, player, split }: { index: number; player: Player; split: Split }) {
-  const g = useRef<THREE.Group>(null!);
-  const inA = split.a.includes(index);
-  const [sx, sz] = SLOTS[(inA ? split.a : split.b).indexOf(index)];
-  const tx = inA ? sx : -sx;
-  // Konum yalnızca ilk çizimde verilir; sonrası useFrame'in işi.
-  const start = useRef<[number, number, number]>([tx, 0, sz]);
-  useFrame((_, dt) => {
-    const p = g.current.position;
-    const k = 1 - Math.exp(-Math.min(dt, 0.1) * 4.5);
-    const left = Math.hypot(tx - p.x, sz - p.z);
-    p.x += (tx - p.x) * k;
-    p.z += (sz - p.z) * k;
-    p.y = Math.min(left, 0.7) * 0.5;
-  });
-  const h = 0.13 + player.rating * 0.014;
-  return (
-    <group ref={g} position={start.current}>
-      <Cyl r={0.095} h={0.02} color={inA ? "#d8d8cf" : "#33363c"} position-y={0.01} seg={24} />
-      <mesh position-y={h / 2 + 0.09} castShadow>
-        <capsuleGeometry args={[0.062, h, 6, 16]} />
-        <meshStandardMaterial color={inA ? "#f6f6f0" : "#17181b"} roughness={0.35} />
-      </mesh>
-      <mesh position-y={h + 0.22} castShadow>
-        <sphereGeometry args={[0.062, 16, 16]} />
-        <meshStandardMaterial color="#e2a983" roughness={0.6} />
-      </mesh>
-    </group>
-  );
-}
-
 export function PitchTable({ players, split }: { players: Player[]; split: Split }) {
   const t = useMemo(pitchTexture, []);
   return (
@@ -201,21 +166,7 @@ export function PitchTable({ players, split }: { players: Player[]; split: Split
         <meshStandardMaterial map={t} roughness={0.95} />
       </mesh>
       <group position-y={0.778}>
-        {players.map((p, i) => (
-          <PlayerPiece key={p.name} index={i} player={p} split={split} />
-        ))}
-        <mesh position={[0, 0.045, 0]} castShadow>
-          <icosahedronGeometry args={[0.045, 2]} />
-          <meshStandardMaterial color="#ffffff" />
-        </mesh>
-        {[-1.93, 1.93].map((x) => (
-          <group key={x} position-x={x}>
-            {[-0.36, 0.36].map((z) => (
-              <Cyl key={z} r={0.014} h={0.3} color="#ffffff" position={[0, 0.15, z]} seg={10} />
-            ))}
-            <Cyl r={0.014} h={0.74} color="#ffffff" position={[0, 0.3, 0]} rotation-x={Math.PI / 2} seg={10} />
-          </group>
-        ))}
+        <FootballMatch players={players} split={split} />
         {[[-2.12, -1.36], [2.12, -1.36], [-2.12, 1.36], [2.12, 1.36]].map(([x, z], i) => (
           <group key={i} position={[x, 0, z]}>
             <Cyl r={0.018} h={0.9} color="#c8ccd2" position-y={0.45} metal={0.6} seg={10} />

@@ -20,7 +20,7 @@ export default function Career() {
       <p className="reach">
         {links.map((l) => <a key={l.label} href={l.href}>{l.label}</a>)}
       </p>
-      <Image className="shot banner" src="/atolye/kariyer.webp" width={2000} height={1125} sizes="92vw" preload alt="Atölyedeki çalışma masası, raftaki ödül ve duvardaki diploma" />
+      <Image className="shot banner" src="/atolye/kariyer.webp" width={2000} height={1125} sizes="92vw" preload alt="Kutay çalışma masasında bilgisayar başında, raftaki ödül ve duvardaki diploma" />
 
       <section className="career" aria-labelledby="is">
         <h2 id="is">İş hayatım</h2>

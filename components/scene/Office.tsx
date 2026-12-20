@@ -158,7 +158,6 @@ export function Desk() {
         </group>
       </group>
       <Keyboard />
-      <Soft size={[0.14, 0.06, 0.22]} color="#eceadf" position={[0.66, 1.53, 0.36]} r={0.028} />
       {/* Kupa */}
       <group position={[0.84, 1.5, -0.4]}>
         <Cyl r={0.1} h={0.22} color="#f4f3ea" position-y={0.11} />
@@ -170,25 +169,6 @@ export function Desk() {
       </group>
       <Lamp position={[-2.2, 1.5, -0.45]} />
       <Notebook position={[-1.45, 1.505, 0.26]} rotation-y={0.2} />
-    </group>
-  );
-}
-
-export function Chair() {
-  return (
-    <group position={[-0.15, 0, -1.35]} rotation-y={-2.5}>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <group key={i} rotation-y={(i / 5) * Math.PI * 2}>
-          <Box size={[0.5, 0.05, 0.07]} color={DARK} position={[0.25, 0.12, 0]} />
-          <mesh position={[0.48, 0.06, 0]} castShadow>
-            <sphereGeometry args={[0.06, 12, 12]} />
-            <meshStandardMaterial color={DARK} />
-          </mesh>
-        </group>
-      ))}
-      <Cyl r={0.045} h={0.65} color="#8b9098" position-y={0.42} metal={0.7} rough={0.3} />
-      <Soft size={[0.9, 0.16, 0.85]} color="#eceadf" position={[0, 0.82, 0]} r={0.075} rough={0.9} />
-      <Soft size={[0.82, 0.95, 0.14]} color="#eceadf" position={[0, 1.42, -0.42]} rotation={[-0.12, 0, 0]} r={0.065} rough={0.9} />
     </group>
   );
 }
