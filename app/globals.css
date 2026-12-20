@@ -56,9 +56,9 @@ p { text-wrap: pretty; }
 .stage.is-ready .canvas { opacity: 1; }
 .hotspot { white-space: nowrap; padding: 0.5rem 0.9rem; border-radius: 999px; background: var(--lamba); color: var(--murekkep); font: 600 1rem/1.2 var(--text); pointer-events: none; }
 
-.chapter { position: relative; min-height: 165vh; padding: 0 var(--gutter); display: flex; align-items: center; }
+.chapter { position: relative; min-height: 92vh; padding: 0 var(--gutter); display: flex; align-items: center; }
 .chapter.hero { min-height: 100svh; }
-.chapter:last-of-type { min-height: 120vh; }
+.chapter:last-of-type { min-height: 100vh; }
 .chapter-body { pointer-events: auto; width: min(33rem, 40vw); padding: 6rem 0; }
 .chapter-body > * + * { margin-top: 1.4rem; }
 .chapter h1 { font-size: clamp(2.25rem, 3.65vw, 4.25rem); font-stretch: 108%; overflow-wrap: break-word; }
@@ -170,7 +170,7 @@ article > .prose { margin-top: 3rem; font-size: 1.1875rem; line-height: 1.7; }
   .stage img { object-position: 50% 0; }
   .stage::after { display: none; }
   .chapter, .chapter.hero, .chapter:last-of-type { min-height: 0; padding: 0; }
-  .chapter { padding-top: 78svh; }
+  .chapter { padding-top: 46svh; }
   .chapter.hero { min-height: 100svh; padding-top: 0; align-items: flex-end; }
   .chapter-body, .hero .chapter-body { width: 100%; padding: 5rem var(--gutter) 3rem; background: linear-gradient(rgb(11 43 33 / 0), rgb(11 43 33 / 0.93) 5rem, var(--cim-gece)); }
   .chapter h1 { font-size: clamp(1.9rem, 8.6vw, 3rem); font-stretch: 100%; }

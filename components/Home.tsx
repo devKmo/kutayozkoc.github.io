@@ -130,11 +130,11 @@ export function Home({ posts }: { posts: PostMeta[] }) {
       <Chapter id="giris" className="hero">
         <h1>Bunun için neden bir uygulama geliştirmiyorum?</h1>
         <p className="lead">
-          Ben Kutay Mehmet Özkoç, internette KMO. Ankara&apos;da yaşayan bir bilgisayar mühendisi ve oyun yapımcısıyım.
-          Karşıma bir sorun çıktığında kendime bunu sorarım. Cevapların çoğu bu odada.
+          Ben Kutay Mehmet Özkoç. Garanti BBVA Technology&apos;de Expert Software Engineer olarak çalışıyorum. Öncesinde
+          Turkish Airlines Technology ve Netaş&apos;ta yazılım geliştirdim. Akşamları KMO adıyla kendi oyunlarımı yapıyorum.
         </p>
         <div className="actions">
-          <a className="button" href="#kariyer" onClick={(e) => { e.preventDefault(); visit("kariyer"); }}>Odayı gez</a>
+          <a className="button" href="#kariyer" onClick={(e) => { e.preventDefault(); visit("kariyer"); }}>İş hayatımı gör</a>
           <Link className="button quiet" href="/projeler">Projelere bak</Link>
         </div>
       </Chapter>
@@ -164,6 +164,29 @@ export function Home({ posts }: { posts: PostMeta[] }) {
           </li>
         </ul>
         <Link className="text-link" href="/kariyer">İş hayatım ve okulum</Link>
+      </Chapter>
+
+      <Chapter id="uzmanlik">
+        <h2>İşte en çok bunları yapıyorum</h2>
+        <ul className="jobs">
+          <li>
+            <h3>Backend modernizasyonu</h3>
+            <p>Çalışan sistemi durdurmadan, feature flag ile adım adım dönüştürmek. Java, Spring Boot, Spring Batch.</p>
+          </li>
+          <li>
+            <h3>Kurumsal veri</h3>
+            <p>Müşteri ve konum verisi, toplu işleme, mainframe süreçleri. Oracle, ODI, PostGIS, JCL, PL/I.</p>
+          </li>
+          <li>
+            <h3>Web ve mobil</h3>
+            <p>Kurumsal ekranlardan mobil uygulamalara. React, Next.js, TypeScript, Flutter.</p>
+          </li>
+          <li>
+            <h3>Ekip ve kalite</h3>
+            <p>Scrum Master&apos;lık, gereksinim analizi, kod inceleme ve birim testleri. JUnit, Mockito.</p>
+          </li>
+        </ul>
+        <Link className="text-link" href="/kariyer#yetkinlikler">Kullandığım bütün teknolojiler</Link>
       </Chapter>
 
       <Chapter id="oyun">

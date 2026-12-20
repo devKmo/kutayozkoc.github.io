@@ -32,14 +32,14 @@ function CameraRig({ progress }: { progress: RefObject<number> }) {
     const i = Math.min(Math.floor(p), order.length - 1);
     const j = Math.min(i + 1, order.length - 1);
     // Durakların çevresinde bekle, aralarında yumuşakça süzül.
-    const t = smootherstep(p - i, 0.22, 0.78);
+    const t = smootherstep(p - i, 0.15, 0.85);
     const to = pose(shots[order[j]], portrait);
     const want = pose(shots[order[i]], portrait).map((v, k) => lerp(v, to[k], t));
     if (!portrait) {
       want[3] += pointer.x * 0.045;
       want[4] -= pointer.y * 0.025;
     }
-    const k = 1 - Math.exp(-Math.min(dt, 0.1) * 5);
+    const k = 1 - Math.exp(-Math.min(dt, 0.1) * 8);
     cur.current = cur.current ? cur.current.map((v, n) => lerp(v, want[n], k)) : want;
     const [x, y, z, az, el, d] = cur.current;
     camera.position.set(x + d * Math.cos(el) * Math.sin(az), y + d * Math.sin(el), z + d * Math.cos(el) * Math.cos(az));
