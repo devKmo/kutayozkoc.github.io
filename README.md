@@ -19,3 +19,7 @@ npm test        # takım dengeleme testleri
 - **Kamera durakları:** `components/scene/chapters.ts`
 
 `public/` içindeki `atolye*.webp` ve `og.jpg`, 3D sahnenin ekran görüntüleridir. Sahneyi belirgin değiştirirsen bunları da yenile.
+
+## Yayın
+
+`main` dalına gönderilen her değişiklik `.github/workflows/yayinla.yml` ile derlenip GitHub Pages'te yayınlanır. Site kök adreste (kutayozkoc.com) çalışacak şekilde ayarlı; `kullanici.github.io/depo-adi/` gibi bir alt adreste görseller ve stiller yüklenmez.
